@@ -75,6 +75,7 @@ prarthana-content-research/
 ├── assets/css/app.css      theme tokens, tiles, course view, responsive rules
 ├── assets/js/data.js       the entire catalogue — edit this to add sources
 ├── assets/js/app.js        hash router, tile rendering, player, syllabus loader
+├── build-standalone.js     inlines everything into one portable HTML file
 ├── RESEARCH-SOURCE.md      the original research brief, verbatim
 └── README.md
 ```
@@ -100,6 +101,20 @@ prarthana-content-research/
 
 Items with `kind: 'video'` land in **Videos & Lessons**; everything else lands in
 **Lecture Series**.
+
+## Single-file build
+
+`node build-standalone.js` inlines the CSS, catalogue and app into one
+`dist-standalone.html` you can open from disk or drop anywhere — no server, no
+assets folder. It sets `window.PCR_STANDALONE`, which hides the API-key form,
+since sandboxed hosts block `googleapis.com`. The file is gitignored; regenerate
+it whenever the sources change.
+
+## Theme
+
+The palette follows the viewer's OS until they pick one with the toggle, at which
+point the choice is stored and wins in both directions. Dark is the design's
+default when there is no signal either way.
 
 ## Running locally
 

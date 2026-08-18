@@ -48,14 +48,32 @@ function passes(it) {
 }
 
 /* ------------------------------ theme ------------------------------ */
+const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+
+/* Un-stamped root follows the viewer's OS; an explicit pick overrides it either way. */
+function resolvedTheme() {
+  return document.documentElement.getAttribute('data-theme')
+      || (prefersLight.matches ? 'light' : 'dark');
+}
+function paintThemeBtn() {
+  $('#themeBtn').innerHTML = '<svg><use href="#'
+    + (resolvedTheme() === 'dark' ? 'i-moon' : 'i-sun') + '"/></svg>';
+}
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
-  $('#themeBtn').innerHTML = '<svg><use href="#' + (t === 'dark' ? 'i-moon' : 'i-sun') + '"/></svg>';
+  paintThemeBtn();
   try { localStorage.setItem(THEME_STORE, t); } catch (e) {}
 }
-applyTheme((function () { try { return localStorage.getItem(THEME_STORE) || 'dark'; } catch (e) { return 'dark'; } })());
+(function () {
+  let stored = null;
+  try { stored = localStorage.getItem(THEME_STORE); } catch (e) {}
+  if (stored === 'dark' || stored === 'light') applyTheme(stored); else paintThemeBtn();
+})();
+prefersLight.addEventListener('change', () => {
+  if (!document.documentElement.hasAttribute('data-theme')) paintThemeBtn();
+});
 $('#themeBtn').addEventListener('click', () =>
-  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  applyTheme(resolvedTheme() === 'dark' ? 'light' : 'dark'));
 
 $('#menuBtn').addEventListener('click', function () {
   const open = $('#tabs').classList.toggle('open');
@@ -103,9 +121,13 @@ function itemTile(it) {
   const affordance = '<span class="play"><i><svg><use href="#i-'
     + (playable ? 'play' : 'ext') + '"/></svg></i></span>';
 
+  /* Deleted videos and blocked image hosts both 404 the thumbnail; fall back to the glyph. */
+  const glyph = '<span class="thumb-glyph"><svg><use href="#y-' + cat.glyph + '"/></svg></span>';
   const media = it.videoId
-    ? '<img src="' + thumbOf(it.videoId) + '" alt="" loading="lazy" decoding="async">' + affordance
-    : '<span class="thumb-glyph"><svg><use href="#y-' + cat.glyph + '"/></svg></span>' + affordance;
+    ? '<img src="' + thumbOf(it.videoId) + '" alt="" loading="lazy" decoding="async"'
+      + ' onerror="this.closest(\'.thumb\').classList.add(\'thumb-art\');this.remove();">'
+      + glyph + affordance
+    : glyph + affordance;
 
   return '<' + tag + ' class="tile tile-item" style="--accent:' + cat.accent + '"' + attr + '>'
     + '<span class="thumb' + (it.videoId ? '' : ' thumb-art') + '">' + media
@@ -293,11 +315,17 @@ function syllabusShell(it) {
     + '<div class="syll-list" id="syllList"></div>'
     + '<div class="syll-empty" id="syllEmpty">'
       + '<p>The embedded player already carries the full playlist queue — use its own list control to move between lessons.</p>'
-      + '<p>For a numbered syllabus with thumbnails and an automatic <code>embeddable</code> check, add a YouTube '
-      + 'Data API v3 key. It is kept in this browser’s local storage and is sent only to googleapis.com.</p>'
-      + '<div class="keyform"><input id="keyInput" type="password" placeholder="YouTube Data API v3 key" autocomplete="off" spellcheck="false">'
-      + '<button class="btn solid" id="keySave">Load</button></div>'
-      + '<div class="keystate" id="keyState"></div>'
+      /* The standalone preview build runs under a sandbox that blocks googleapis.com,
+         so the key form is omitted there rather than offered and left to fail. */
+      + (window.PCR_STANDALONE
+          ? '<p>The full build adds an optional YouTube Data API v3 key here, which turns this panel into a '
+            + 'numbered syllabus with thumbnails and an automatic <code>embeddable</code> check. This preview’s '
+            + 'sandbox blocks that request, so the form is hidden.</p>'
+          : '<p>For a numbered syllabus with thumbnails and an automatic <code>embeddable</code> check, add a YouTube '
+            + 'Data API v3 key. It is kept in this browser’s local storage and is sent only to googleapis.com.</p>'
+            + '<div class="keyform"><input id="keyInput" type="password" placeholder="YouTube Data API v3 key" autocomplete="off" spellcheck="false">'
+            + '<button class="btn solid" id="keySave">Load</button></div>'
+            + '<div class="keystate" id="keyState"></div>')
     + '</div>';
 }
 
