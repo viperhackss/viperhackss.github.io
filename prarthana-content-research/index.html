@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prarthana Content Research — Vedic &amp; Indian Scriptural Content Library</title>
+<meta name="description" content="A tile-based library of curated Vedic and Indian scriptural video lessons and lecture series — verse-by-verse Gita, the four Vedas, Upanishads, the epics, Ayurveda, yoga, Indian mathematics, temple architecture and Sanskrit.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Prarthana Content Research">
+<meta property="og:description" content="Curated Vedic &amp; Indian scriptural video lessons and lecture series, organised as browsable tiles.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23d9a441' stroke-width='6'%3E%3Ccircle cx='50' cy='50' r='42'/%3E%3Ccircle cx='50' cy='50' r='24'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='%23d9a441'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ symbol sprite: geometric yantra glyphs + UI icons ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <g id="_g" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></g>
+</defs>
+
+<!-- Gita: 24-spoke dharma / chariot wheel -->
+<symbol id="y-chakra" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="11"/>
+  <g stroke-width="1.1">
+    <line x1="50" y1="11" x2="50" y2="89"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(15 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(30 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(45 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(60 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(75 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(90 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(105 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(120 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(135 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(150 50 50)"/>
+    <line x1="50" y1="11" x2="50" y2="89" transform="rotate(165 50 50)"/>
+  </g>
+  <circle cx="50" cy="50" r="3.4" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- Vedas: four-quarter mandala -->
+<symbol id="y-quadrant" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="50" cy="50" r="46"/>
+  <rect x="21" y="21" width="58" height="58"/>
+  <rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)"/>
+  <circle cx="50" cy="50" r="20"/>
+  <circle cx="50" cy="10" r="4.5"/><circle cx="90" cy="50" r="4.5"/>
+  <circle cx="50" cy="90" r="4.5"/><circle cx="10" cy="50" r="4.5"/>
+  <circle cx="50" cy="50" r="3.4" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- Upanishads: concentric sheaths converging on the bindu -->
+<symbol id="y-concentric" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="36" stroke-dasharray="3 4"/>
+  <circle cx="50" cy="50" r="27"/><circle cx="50" cy="50" r="18" stroke-dasharray="3 4"/>
+  <circle cx="50" cy="50" r="9"/>
+  <circle cx="50" cy="50" r="3.4" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- Epics: bow and arrow -->
+<symbol id="y-bow" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="50" cy="50" r="46" stroke-dasharray="2 5" stroke-width="1"/>
+  <path d="M32 12 C 72 30 72 70 32 88"/>
+  <path d="M32 12 L 46 50 L 32 88"/>
+  <line x1="16" y1="50" x2="84" y2="50"/>
+  <path d="M74 43 L 85 50 L 74 57"/>
+  <path d="M16 50 l 9 -6 M16 50 l 9 6"/>
+</symbol>
+
+<!-- Ayurveda: tri-dosha -->
+<symbol id="y-tridosha" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="50" cy="50" r="46"/>
+  <circle cx="50" cy="34" r="21"/><circle cx="36" cy="58" r="21"/><circle cx="64" cy="58" r="21"/>
+  <circle cx="50" cy="50" r="3.4" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- Yoga: eight-limb lotus -->
+<symbol id="y-lotus" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+  <circle cx="50" cy="50" r="46" stroke-dasharray="2 5" stroke-width="1"/>
+  <g>
+    <ellipse cx="50" cy="27" rx="9" ry="21"/>
+    <ellipse cx="50" cy="27" rx="9" ry="21" transform="rotate(45 50 50)"/>
+    <ellipse cx="50" cy="27" rx="9" ry="21" transform="rotate(90 50 50)"/>
+    <ellipse cx="50" cy="27" rx="9" ry="21" transform="rotate(135 50 50)"/>
+    <ellipse cx="50" cy="27" rx="9" ry="21" transform="rotate(180 50 50)"/>
+    <ellipse cx="50" cy="27" rx="9" ry="21" transform="rotate(225 50 50)"/>
+    <ellipse cx="50" cy="27" rx="9" ry="21" transform="rotate(270 50 50)"/>
+    <ellipse cx="50" cy="27" rx="9" ry="21" transform="rotate(315 50 50)"/>
+  </g>
+  <circle cx="50" cy="50" r="9"/>
+  <circle cx="50" cy="50" r="3" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- Science: orbital / siddhanta -->
+<symbol id="y-orbit" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+  <ellipse cx="50" cy="50" rx="46" ry="18"/>
+  <ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(60 50 50)"/>
+  <ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(120 50 50)"/>
+  <circle cx="50" cy="50" r="10"/>
+  <circle cx="50" cy="50" r="3.4" fill="currentColor" stroke="none"/>
+  <circle cx="93" cy="56" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="27" cy="12" r="2.4" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- Architecture: vāstu-puruṣa grid + shikhara -->
+<symbol id="y-vastu" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+  <rect x="8" y="8" width="84" height="84"/>
+  <line x1="36" y1="8" x2="36" y2="92"/><line x1="64" y1="8" x2="64" y2="92"/>
+  <line x1="8" y1="36" x2="92" y2="36"/><line x1="8" y1="64" x2="92" y2="64"/>
+  <path d="M36 64 L 50 16 L 64 64" stroke-width="1.7"/>
+  <line x1="41" y1="46" x2="59" y2="46"/><line x1="44" y1="32" x2="56" y2="32"/>
+  <rect x="44" y="76" width="12" height="16"/>
+</symbol>
+
+<!-- Vedanta: ṣaṭkoṇa -->
+<symbol id="y-shatkona" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="50" cy="50" r="46"/>
+  <path d="M50 8 L 86 71 L 14 71 Z"/>
+  <path d="M50 92 L 14 29 L 86 29 Z"/>
+  <circle cx="50" cy="50" r="15"/>
+  <circle cx="50" cy="50" r="3.4" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- Sanskrit: akṣara with śirorekhā -->
+<symbol id="y-akshara" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6">
+  <circle cx="50" cy="50" r="46" stroke-dasharray="2 5" stroke-width="1"/>
+  <line x1="16" y1="28" x2="84" y2="28" stroke-width="2.4"/>
+  <line x1="28" y1="28" x2="28" y2="82"/>
+  <line x1="72" y1="28" x2="72" y2="82"/>
+  <path d="M28 60 Q 50 84 72 60"/>
+  <path d="M50 28 L 50 52"/>
+  <circle cx="50" cy="62" r="6"/>
+  <line x1="24" y1="18" x2="76" y2="18" stroke-width="1"/>
+</symbol>
+
+<!-- Open library: palm-leaf manuscript -->
+<symbol id="y-scroll" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+  <rect x="8" y="24" width="84" height="52" rx="7"/>
+  <line x1="22" y1="40" x2="78" y2="40"/><line x1="22" y1="50" x2="78" y2="50"/>
+  <line x1="22" y1="60" x2="62" y2="60"/>
+  <circle cx="50" cy="14" r="4"/><circle cx="50" cy="86" r="4"/>
+  <line x1="50" y1="18" x2="50" y2="24"/><line x1="50" y1="76" x2="50" y2="82"/>
+</symbol>
+
+<!-- brand: bindu in three sheaths -->
+<symbol id="y-brand" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6">
+  <circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="26"/>
+  <circle cx="50" cy="50" r="10" fill="currentColor" stroke="none"/>
+</symbol>
+
+<!-- hero: composite śrī-yantra style figure -->
+<symbol id="y-hero" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+  <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="88"/>
+  <g>
+    <ellipse cx="100" cy="66" rx="12" ry="26"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(30 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(90 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(120 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(150 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(180 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(210 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(240 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(270 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(300 100 100)"/>
+    <ellipse cx="100" cy="66" rx="12" ry="26" transform="rotate(330 100 100)"/>
+  </g>
+  <circle cx="100" cy="100" r="58"/>
+  <path d="M100 46 L 147 128 L 53 128 Z"/>
+  <path d="M100 154 L 53 72 L 147 72 Z"/>
+  <path d="M100 62 L 138 122 L 62 122 Z"/>
+  <path d="M100 138 L 62 78 L 138 78 Z"/>
+  <circle cx="100" cy="100" r="20"/>
+  <circle cx="100" cy="100" r="5" fill="currentColor" stroke="none"/>
+  <rect x="14" y="14" width="172" height="172"/>
+</symbol>
+
+<!-- UI icons -->
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5-2 4-2 4 2 4 2M9 9h.01M15 9h.01"/></symbol>
+</svg>
+
+<!-- ============================== TOP BAR ============================== -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/lessons">
+      <span class="brand-mark"><svg><use href="#y-brand"/></svg></span>
+      <span class="brand-txt"><b>Prarthana</b><span>Content Research</span></span>
+    </a>
+
+    <nav class="tabs" id="tabs">
+      <a class="tab" href="#/lessons" data-tab="lessons">Videos &amp; Lessons</a>
+      <a class="tab" href="#/series"  data-tab="series">Lecture Series</a>
+      <a class="tab" href="#/library" data-tab="library">Open Library</a>
+      <a class="tab" href="#/record"  data-tab="record">The Record</a>
+      <a class="tab" href="#/embed"   data-tab="embed">Embedding</a>
+    </nav>
+
+    <span class="spacer"></span>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle colour theme"><svg><use href="#i-moon"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="filters" id="filterbar" hidden>
+  <div class="wrap filters-in">
+    <div class="fgroup">
+      <span class="flabel">Audience</span>
+      <div class="chips" id="audChips">
+        <button class="chip on" data-aud="all">All</button>
+        <button class="chip" data-aud="secular">Secular</button>
+        <button class="chip" data-aud="devotional">Devotional</button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Language</span>
+      <div class="chips" id="langChips">
+        <button class="chip on" data-lang="all">All</button>
+        <button class="chip" data-lang="English">English</button>
+        <button class="chip" data-lang="Hindi">Hindi</button>
+        <button class="chip" data-lang="Sanskrit">Sanskrit</button>
+      </div>
+    </div>
+    <span class="fcount" id="fcount"></span>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Catalogue transcribed verbatim from the research brief. Videos are embedded via YouTube, never re-hosted.</span>
+    <nav class="foot-links">
+      <a href="#/lessons">Videos</a>
+      <a href="#/series">Series</a>
+      <a href="#/library">Open Library</a>
+      <a href="#/record">The Record</a>
+      <a href="#/embed">Embedding &amp; Licences</a>
+      <a href="RESEARCH-SOURCE.md">Source brief</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ============================== PLAYER OVERLAY ============================== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="ov-close" id="ovClose" aria-label="Close player"><svg width="17" height="17"><use href="#i-x"/></svg></button>
+  <div class="ov-box" id="ovBox"></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
