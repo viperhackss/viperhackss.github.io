@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herbal Body Atlas — Ayurvedic remedies by organ</title>
+<meta name="description" content="A transparent human body you can explore. Hover or tap any organ to see the Ayurvedic herbs, foods and formulas traditionally used to support it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#05090b;
+  --bg-2:#091214;
+  --panel:rgba(13,24,26,.78);
+  --panel-2:rgba(18,32,34,.7);
+  --line:rgba(126,214,190,.14);
+  --line-2:rgba(126,214,190,.28);
+  --ink:#e9f4f0;
+  --dim:#9cb4ae;
+  --faint:#68807b;
+  --green:#5fd6a4;
+  --amber:#f0b64d;
+  --rose:#ef7d80;
+  --violet:#a99bf5;
+  --blue:#6fb1e8;
+  --cyan:#6fd6e8;
+  --pink:#e29ae0;
+  --bone:#dcc9a4;
+  --peach:#f2a97e;
+  --radius:14px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+/* system → accent colour */
+.sys-digestive{--c:var(--amber)}
+.sys-respiratory{--c:var(--cyan)}
+.sys-circulatory{--c:var(--rose)}
+.sys-nervous{--c:var(--violet)}
+.sys-urinary{--c:var(--blue)}
+.sys-endocrine{--c:var(--pink)}
+.sys-immune{--c:var(--green)}
+.sys-structural{--c:var(--bone)}
+.sys-sensory{--c:#8fd8f0}
+.sys-skin{--c:var(--peach)}
+
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.55;
+  min-height:100vh;
+  background-image:
+    radial-gradient(900px 700px at 22% 12%, rgba(45,120,105,.20), transparent 62%),
+    radial-gradient(800px 600px at 82% 78%, rgba(30,80,110,.18), transparent 60%);
+  background-attachment:fixed;
+}
+
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+
+/* ---------- header ---------- */
+header{margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.brand .pulse{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(95,214,164,.55);animation:pulse 2.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 11px rgba(95,214,164,0)}100%{box-shadow:0 0 0 0 rgba(95,214,164,0)}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1.08;letter-spacing:-.015em;margin:12px 0 8px}
+h1 em{font-style:italic;color:var(--green)}
+.tagline{color:var(--dim);max-width:58ch;font-size:15.5px}
+
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.search{position:relative;flex:1 1 300px;max-width:420px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+#search{
+  width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  padding:11px 14px 11px 38px;border-radius:11px;font:inherit;font-size:14px;outline:none;
+  transition:border-color .2s,background .2s;
+}
+#search::placeholder{color:var(--faint)}
+#search:focus{border-color:var(--line-2);background:var(--panel-2)}
+.sys-filter{display:flex;flex-wrap:wrap;gap:7px}
+.fchip{
+  background:transparent;border:1px solid var(--line);color:var(--dim);
+  padding:7px 13px;border-radius:99px;font:inherit;font-size:12.5px;cursor:pointer;
+  transition:.18s;white-space:nowrap;
+}
+.fchip:hover{border-color:var(--line-2);color:var(--ink)}
+.fchip.on{background:rgba(95,214,164,.13);border-color:rgba(95,214,164,.45);color:#bff0da}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,470px);gap:26px;align-items:start;margin-top:24px}
+.body-col{position:sticky;top:20px;align-self:start}
+
+/* ---------- body stage ---------- */
+.stage{
+  position:relative;background:
+    radial-gradient(560px 620px at 50% 44%, rgba(28,60,60,.55), rgba(6,12,14,.2) 70%),
+    linear-gradient(180deg,rgba(12,22,24,.6),rgba(6,11,12,.6));
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  padding:10px;min-height:420px;
+}
+.stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px);
+}
+#bodySvg{display:block;width:100%;height:auto;max-height:min(64vh,660px);margin:0 auto;overflow:visible}
+
+.silhouette [data-skin]{
+  fill:url(#skinGrad);stroke:rgba(140,224,204,.42);stroke-width:1.3;
+  transition:stroke .25s,filter .25s;
+}
+.silhouette [data-limb]{
+  fill:none;stroke:url(#limbGrad);stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke .25s;
+}
+.silhouette{cursor:pointer}
+.silhouette:hover [data-skin],.silhouette.is-active [data-skin]{stroke:var(--peach);filter:drop-shadow(0 0 10px rgba(242,169,126,.45))}
+.silhouette:hover [data-limb],.silhouette.is-active [data-limb]{stroke:rgba(242,169,126,.4)}
+
+.organ{cursor:pointer;transition:opacity .3s}
+.hit{fill:none;stroke:none;pointer-events:all}
+.hit-stroke{fill:none;stroke:rgba(0,0,0,0);pointer-events:stroke}
+.organ [data-fill]{
+  fill:var(--c);fill-opacity:.42;stroke:var(--c);stroke-opacity:.7;stroke-width:1.1;
+  transition:fill-opacity .25s,stroke-opacity .25s;
+}
+.organ [data-line]{
+  fill:none;stroke:var(--c);stroke-opacity:.55;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke-opacity .25s;
+}
+.organ:hover [data-fill],.organ.is-active [data-fill]{fill-opacity:.88;stroke-opacity:1}
+.organ:hover [data-line],.organ.is-active [data-line]{stroke-opacity:1}
+.organ:hover,.organ.is-active{filter:drop-shadow(0 0 9px var(--c))}
+body.kb .organ:focus,body.kb .silhouette:focus{outline:2px dashed rgba(233,244,240,.8);outline-offset:5px;border-radius:6px}
+[data-organ]:focus{outline:none}
+.is-dim{opacity:.1!important;filter:none!important;pointer-events:none}
+.skeleton [data-line]{stroke-width:1.4}
+
+.scan{animation:scan 7s cubic-bezier(.5,0,.5,1) infinite;pointer-events:none}
+@keyframes scan{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(1010px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scan{display:none}.brand .pulse{animation:none}}
+
+/* tooltip */
+.tip{
+  position:absolute;pointer-events:none;z-index:6;opacity:0;transform:translate(-50%,-124%);
+  background:rgba(8,16,17,.95);border:1px solid var(--line-2);border-radius:10px;
+  padding:8px 11px;min-width:132px;max-width:210px;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);transition:opacity .14s;
+}
+.tip.on{opacity:1}
+.tip b{display:block;font-size:13px;font-weight:600}
+.tip span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+.tip i{display:block;font-style:normal;font-size:11px;color:var(--green);margin-top:5px;letter-spacing:.02em}
+
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 8px 6px;color:var(--faint);font-size:12px}
+.stage-foot kbd{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font:inherit;font-size:11px;color:var(--dim)}
+
+/* organ chip rail */
+.rail{margin-top:14px}
+.rail-title{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);
+  color:var(--dim);padding:7px 12px;border-radius:99px;font:inherit;font-size:12.5px;cursor:pointer;transition:.18s;
+}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--green));flex:none}
+.chip:hover{color:var(--ink);border-color:var(--line-2);transform:translateY(-1px)}
+.chip.on{background:rgba(255,255,255,.07);border-color:var(--c,var(--green));color:var(--ink)}
+.chip.hide{display:none}
+.no-hits{color:var(--faint);font-size:13px;padding:6px 2px}
+
+/* ---------- panel ---------- */
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:22px;
+  padding:26px 24px;
+}
+
+.intro h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2;margin-bottom:10px}
+.intro p{color:var(--dim);font-size:14.5px;margin-bottom:14px}
+.steps{list-style:none;display:grid;gap:11px;margin:18px 0 20px}
+.steps li{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:var(--dim)}
+.steps b{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(95,214,164,.14);color:var(--green);
+  display:grid;place-items:center;font-size:11.5px;font-weight:600;margin-top:1px}
+.legend{display:grid;gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.legend-row{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--faint)}
+.legend-row i{width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
+
+.d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.close{flex:none;background:transparent;border:1px solid var(--line);color:var(--dim);width:30px;height:30px;
+  border-radius:50%;font:inherit;font-size:16px;line-height:1;cursor:pointer;transition:.18s}
+.close:hover{color:var(--ink);border-color:var(--line-2);background:rgba(255,255,255,.05)}
+.d-sys{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:9px}
+.d-sys i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.detail h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.2vw,31px);line-height:1.14;letter-spacing:-.01em}
+.d-sanskrit{color:var(--faint);font-size:13px;margin-top:6px;font-style:italic}
+.d-view{color:var(--dim);font-size:14.5px;margin-top:14px}
+.d-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.d-tags span{font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.d-h3{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:24px 0 12px;
+  padding-top:18px;border-top:1px solid var(--line)}
+.cards{list-style:none;display:grid;gap:11px}
+.card{background:var(--panel-2);border:1px solid var(--line);border-left:2px solid var(--c);border-radius:12px;padding:14px 15px;transition:.2s}
+.card:hover{border-color:var(--line-2);border-left-color:var(--c);background:rgba(24,42,44,.75)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h4{font-size:15px;font-weight:600;letter-spacing:-.005em}
+.card h4 em{display:block;font-style:italic;font-weight:400;font-size:12px;color:var(--faint);margin-top:2px}
+.form{flex:none;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:99px;padding:3px 9px;white-space:nowrap}
+@supports not (color:color-mix(in srgb,red,blue)){.form{background:rgba(255,255,255,.07)}}
+.dose{font-size:13.5px;margin-top:9px;color:var(--ink)}
+.dose::before{content:"▸ ";color:var(--c)}
+.why{font-size:13px;color:var(--dim);margin-top:6px}
+.ritual{margin-top:18px;background:rgba(95,214,164,.08);border:1px solid rgba(95,214,164,.22);border-radius:12px;padding:13px 15px;font-size:13.5px;color:#cdeade}
+.ritual b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.caution{margin-top:12px;font-size:12.5px;color:var(--faint);background:rgba(240,182,77,.07);border:1px solid rgba(240,182,77,.2);border-radius:12px;padding:12px 14px}
+.caution b{color:var(--amber);font-weight:600}
+.panel-nav{display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.pbtn{flex:1;background:transparent;border:1px solid var(--line);color:var(--dim);padding:9px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer;transition:.18s}
+.pbtn:hover{color:var(--ink);border-color:var(--line-2);background:rgba(255,255,255,.04)}
+
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;max-width:76ch}
+footer b{color:var(--dim)}
+
+@media (max-width:900px){
+  .body-col{position:static}
+  .sys-filter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:100%}
+  .sys-filter::-webkit-scrollbar{display:none}
+  .search{max-width:none}
+  h1{font-size:clamp(26px,7.4vw,38px)}
+  .grid{grid-template-columns:1fr}
+  #bodySvg{max-height:62vh}
+  .wrap{padding:20px 14px 44px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><span class="pulse"></span> Herbal Body Atlas</div>
+  <h1>See through the body.<br>Find the <em>herb</em> that feeds it.</h1>
+  <p class="tagline">A transparent human figure with every major organ live. Hover to peek, click to open the Ayurvedic and herbal foods, teas and classical formulas traditionally used to support that organ.</p>
+
+  <div class="controls">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" type="search" autocomplete="off" placeholder="Search an organ or herb — try “turmeric”, “liver”, “sleep”" aria-label="Search organs and herbs">
+    </div>
+    <div class="sys-filter" id="sysFilter" role="group" aria-label="Filter by body system"></div>
+  </div>
+</header>
+
+<div class="grid">
+  <!-- ============ BODY ============ -->
+  <div class="body-col">
+    <div class="stage" id="stage">
+      <div class="tip" id="tip" role="status" aria-live="polite"></div>
+      <svg id="bodySvg" viewBox="0 0 400 920" role="group" aria-label="Interactive transparent human body. Use Tab to move between organs and Enter to open one.">
+        <defs>
+          <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8ff0d8" stop-opacity=".20"/>
+            <stop offset="55%" stop-color="#63c9c0" stop-opacity=".13"/>
+            <stop offset="100%" stop-color="#3f8fa8" stop-opacity=".16"/>
+          </linearGradient>
+          <linearGradient id="limbGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8ff0d8" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#3f8fa8" stop-opacity=".14"/>
+          </linearGradient>
+          <radialGradient id="scanGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#bff7e6" stop-opacity=".22"/>
+            <stop offset="55%" stop-color="#7fe9c8" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="#7fe9c8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- ---------- silhouette (skin) ---------- -->
+        <g class="silhouette sys-skin" data-organ="skin" tabindex="0" role="button" aria-label="Skin and hair">
+          <!-- arms -->
+          <path data-limb stroke-width="32" d="M142,156 C125,180 115,240 111,300"/>
+          <path data-limb stroke-width="26" d="M111,300 C105,352 99,412 95,462"/>
+          <path data-limb stroke-width="24" d="M95,462 C93,474 92,482 92,490"/>
+          <path data-limb stroke-width="32" d="M258,156 C275,180 285,240 289,300"/>
+          <path data-limb stroke-width="26" d="M289,300 C295,352 301,412 305,462"/>
+          <path data-limb stroke-width="24" d="M305,462 C307,474 308,482 308,490"/>
+          <!-- legs -->
+          <path data-limb stroke-width="50" d="M172,500 C169,560 167,620 166,676"/>
+          <path data-limb stroke-width="36" d="M166,676 C163,732 160,790 158,842"/>
+          <path data-limb stroke-width="50" d="M228,500 C231,560 233,620 234,676"/>
+          <path data-limb stroke-width="36" d="M234,676 C237,732 240,790 242,842"/>
+          <!-- feet -->
+          <path data-skin d="M144,852 C144,844 172,844 172,852 C172,866 179,876 177,882 C174,889 146,889 144,880 C143,870 144,860 144,852 Z"/>
+          <path data-skin d="M256,852 C256,844 228,844 228,852 C228,866 221,876 223,882 C226,889 254,889 256,880 C257,870 256,860 256,852 Z"/>
+          <!-- head + neck -->
+          <ellipse data-skin cx="200" cy="70" rx="46" ry="53"/>
+          <path data-skin d="M182,106 L182,134 C182,143 218,143 218,134 L218,106 Z"/>
+          <!-- torso -->
+          <path data-skin d="M200,132 C176,132 163,138 149,147 C132,157 122,174 123,196 C124,224 130,250 132,262 C136,292 145,314 147,331 C149,366 136,390 136,418 C136,456 140,482 147,504 L253,504 C260,482 264,456 264,418 C264,390 251,366 253,331 C255,314 264,292 268,262 C270,250 276,224 277,196 C278,174 268,157 251,147 C237,138 224,132 200,132 Z"/>
+        </g>
+
+        <!-- ---------- skeleton ---------- -->
+        <g class="skeleton organ sys-structural" data-organ="bones" tabindex="0" role="button" aria-label="Bones and joints">
+          <path data-line d="M200,142 L200,466" stroke-width="3" stroke-opacity=".28"/>
+          <path data-line d="M200,190 C177,186 158,196 150,214"/>
+          <path data-line d="M200,190 C223,186 242,196 250,214"/>
+          <path data-line d="M200,218 C175,214 155,226 148,246"/>
+          <path data-line d="M200,218 C225,214 245,226 252,246"/>
+          <path data-line d="M200,246 C175,243 155,256 150,277"/>
+          <path data-line d="M200,246 C225,243 245,256 250,277"/>
+          <path data-line d="M200,274 C178,272 161,284 156,303"/>
+          <path data-line d="M200,274 C222,272 239,284 244,303"/>
+          <path data-line d="M147,428 C155,464 175,482 200,482 C225,482 245,464 253,428" stroke-width="5" stroke-opacity=".32"/>
+          <circle data-line cx="166" cy="676" r="14" stroke-width="2.4"/>
+          <circle data-line cx="234" cy="676" r="14" stroke-width="2.4"/>
+          <path data-line d="M143,160 C132,172 125,186 121,202" stroke-width="2.4" stroke-opacity=".28"/>
+          <path data-line d="M257,160 C268,172 275,186 279,202" stroke-width="2.4" stroke-opacity=".28"/>
+          <path data-line d="M152,152 L186,146 M248,152 L214,146" stroke-width="3" stroke-opacity=".3"/>
+          <circle class="hit" cx="166" cy="676" r="19"/>
+          <circle class="hit" cx="234" cy="676" r="19"/>
+          <path class="hit-stroke" stroke-width="16" d="M152,152 L186,146 M248,152 L214,146"/>
+          <path class="hit-stroke" stroke-width="14" d="M143,160 C132,172 125,186 121,202"/>
+          <path class="hit-stroke" stroke-width="14" d="M257,160 C268,172 275,186 279,202"/>
+          <path class="hit-stroke" stroke-width="14" d="M147,428 C155,464 175,482 200,482 C225,482 245,464 253,428"/>
+        </g>
+
+        <!-- ---------- muscles ---------- -->
+        <g class="organ sys-structural" data-organ="muscles" tabindex="0" role="button" aria-label="Muscles and stamina">
+          <ellipse data-fill cx="121" cy="232" rx="13" ry="30" transform="rotate(8 121 232)"/>
+          <ellipse data-fill cx="279" cy="232" rx="13" ry="30" transform="rotate(-8 279 232)"/>
+          <ellipse data-fill cx="171" cy="576" rx="17" ry="42"/>
+          <ellipse data-fill cx="229" cy="576" rx="17" ry="42"/>
+          <path data-line d="M116,222 C122,220 127,224 128,230" stroke-width="1.5"/>
+          <path data-line d="M284,222 C278,220 273,224 272,230" stroke-width="1.5"/>
+          <path data-line d="M171,548 L171,606 M229,548 L229,606" stroke-width="1.5" stroke-opacity=".4"/>
+        </g>
+
+        <!-- ---------- brain ---------- -->
+        <g class="organ sys-nervous" data-organ="brain" tabindex="0" role="button" aria-label="Brain and mind">
+          <g transform="translate(0,6)">
+            <path data-fill d="M200,24 C180,24 165,35 163,52 C153,57 151,71 161,79 C171,88 185,91 200,91 C215,91 229,88 239,79 C249,71 247,57 237,52 C235,35 220,24 200,24 Z"/>
+            <path data-line d="M200,28 L200,90" stroke-width="1.4"/>
+            <path data-line d="M181,39 C172,46 174,57 183,59 C174,66 176,77 185,81" stroke-width="1.4"/>
+            <path data-line d="M219,39 C228,46 226,57 217,59 C226,66 224,77 215,81" stroke-width="1.4"/>
+          </g>
+        </g>
+
+        <!-- ---------- eyes ---------- -->
+        <g class="organ sys-sensory" data-organ="eyes" tabindex="0" role="button" aria-label="Eyes and vision">
+          <ellipse data-fill cx="182" cy="82" rx="9.5" ry="5.8"/>
+          <ellipse data-fill cx="218" cy="82" rx="9.5" ry="5.8"/>
+          <circle data-line cx="182" cy="82" r="2.4" stroke-width="2.4"/>
+          <circle data-line cx="218" cy="82" r="2.4" stroke-width="2.4"/>
+          <ellipse class="hit" cx="182" cy="82" rx="15" ry="11"/>
+          <ellipse class="hit" cx="218" cy="82" rx="15" ry="11"/>
+        </g>
+
+        <!-- ---------- thyroid ---------- -->
+        <g class="organ sys-endocrine" data-organ="thyroid" tabindex="0" role="button" aria-label="Thyroid and metabolism">
+          <path data-fill d="M187,114 C179,114 175,122 179,129 C183,136 191,134 193,127 L200,125 L207,127 C209,134 217,136 221,129 C225,122 221,114 213,114 C206,114 202,119 200,121 C198,119 194,114 187,114 Z"/>
+          <ellipse class="hit" cx="200" cy="124" rx="26" ry="14"/>
+        </g>
+
+        <!-- ---------- lungs ---------- -->
+        <g class="organ sys-respiratory" data-organ="lungs" tabindex="0" role="button" aria-label="Lungs and breath">
+          <path data-line d="M200,142 L200,186 M200,186 L183,203 M200,186 L217,203" stroke-width="5"/>
+          <path data-fill d="M191,184 C173,182 160,196 155,219 C150,244 150,271 157,288 C163,301 180,301 187,289 C192,280 194,253 194,226 C194,205 195,188 191,184 Z"/>
+          <path data-fill d="M209,184 C227,182 240,196 245,219 C250,244 250,271 243,288 C237,301 220,301 213,289 C208,280 206,253 206,226 C206,205 205,188 209,184 Z"/>
+          <path data-line d="M174,208 C170,228 170,254 174,278" stroke-width="1.4" stroke-opacity=".38"/>
+          <path data-line d="M226,208 C230,228 230,254 226,278" stroke-width="1.4" stroke-opacity=".38"/>
+        </g>
+
+        <!-- ---------- heart ---------- -->
+        <g class="organ sys-circulatory" data-organ="heart" tabindex="0" role="button" aria-label="Heart and circulation">
+          <g transform="translate(211,228) rotate(-12) scale(.82)">
+            <path data-fill d="M0,-13 C-8,-30 -34,-25 -34,-3 C-34,15 -12,29 0,41 C12,29 34,15 34,-3 C34,-25 8,-30 0,-13 Z"/>
+          </g>
+          <path data-line d="M205,200 C201,190 195,184 189,182" stroke-width="4"/>
+          <path data-line d="M219,198 C225,188 231,184 237,184" stroke-width="4"/>
+        </g>
+
+        <!-- ---------- liver + gallbladder ---------- -->
+        <g class="organ sys-digestive" data-organ="liver" tabindex="0" role="button" aria-label="Liver and gallbladder">
+          <path data-fill d="M141,288 C155,279 188,277 205,285 C213,289 210,303 202,312 C190,325 167,332 152,328 C141,325 136,310 141,288 Z"/>
+          <path data-line d="M173,280 L169,329" stroke-width="1.4" stroke-opacity=".45"/>
+          <path data-fill d="M176,322 C183,320 189,325 188,332 C187,339 180,342 175,338 C170,334 171,324 176,322 Z"/>
+          <circle class="hit" cx="180" cy="331" r="11"/>
+        </g>
+
+        <!-- ---------- stomach ---------- -->
+        <g class="organ sys-digestive" data-organ="stomach" tabindex="0" role="button" aria-label="Stomach and digestive fire">
+          <path data-line d="M203,144 C205,192 208,250 212,286" stroke-width="5"/>
+          <path data-fill d="M212,286 C230,280 246,292 249,310 C252,328 243,347 226,351 C213,354 203,345 204,333 C205,323 211,318 213,309 C214,301 208,292 212,286 Z"/>
+        </g>
+
+        <!-- ---------- spleen ---------- -->
+        <g class="organ sys-immune" data-organ="spleen" tabindex="0" role="button" aria-label="Spleen and lymph">
+          <path data-fill d="M250,297 C259,296 265,308 263,320 C261,331 251,337 246,331 C240,323 241,303 250,297 Z"/>
+          <ellipse class="hit" cx="254" cy="316" rx="15" ry="23"/>
+        </g>
+
+        <!-- ---------- pancreas ---------- -->
+        <g class="organ sys-endocrine" data-organ="pancreas" tabindex="0" role="button" aria-label="Pancreas and blood sugar">
+          <path data-fill d="M187,352 C204,344 226,344 243,350 C249,353 248,361 242,363 C225,367 201,365 186,360 C180,358 181,355 187,352 Z"/>
+          <ellipse class="hit" cx="214" cy="355" rx="32" ry="13"/>
+        </g>
+
+        <!-- ---------- kidneys ---------- -->
+        <g class="organ sys-urinary" data-organ="kidneys" tabindex="0" role="button" aria-label="Kidneys">
+          <path data-fill transform="translate(161,375)" d="M-2,-20 C8,-20 13,-12 13,0 C13,12 8,20 -2,20 C-9,20 -11,13 -7,9 C-3,5 -3,-5 -7,-9 C-11,-13 -9,-20 -2,-20 Z"/>
+          <path data-fill transform="translate(239,375) scale(-1,1)" d="M-2,-20 C8,-20 13,-12 13,0 C13,12 8,20 -2,20 C-9,20 -11,13 -7,9 C-3,5 -3,-5 -7,-9 C-11,-13 -9,-20 -2,-20 Z"/>
+          <path data-line d="M165,394 C172,424 182,449 194,464" stroke-width="3"/>
+          <path data-line d="M235,394 C228,424 218,449 206,464" stroke-width="3"/>
+          <ellipse class="hit" cx="161" cy="375" rx="17" ry="25"/>
+          <ellipse class="hit" cx="239" cy="375" rx="17" ry="25"/>
+        </g>
+
+        <!-- ---------- large intestine ---------- -->
+        <g class="organ sys-digestive" data-organ="colon" tabindex="0" role="button" aria-label="Colon and elimination">
+          <path data-line stroke-width="13" stroke-opacity=".5" d="M160,452 C152,428 152,408 156,393 C160,382 177,378 200,378 C223,378 240,382 244,393 C248,408 248,430 242,452 C238,468 224,478 208,480"/>
+          <path class="hit-stroke" stroke-width="22" d="M160,452 C152,428 152,408 156,393 C160,382 177,378 200,378 C223,378 240,382 244,393 C248,408 248,430 242,452 C238,468 224,478 208,480"/>
+        </g>
+
+        <!-- ---------- small intestine ---------- -->
+        <g class="organ sys-digestive" data-organ="small-intestine" tabindex="0" role="button" aria-label="Small intestine and absorption">
+          <path data-line stroke-width="10" stroke-opacity=".55" d="M178,402 C198,394 223,398 221,411 C219,424 180,416 178,429 C176,442 220,436 220,449 C220,461 184,459 182,450"/>
+          <path class="hit-stroke" stroke-width="17" d="M178,402 C198,394 223,398 221,411 C219,424 180,416 178,429 C176,442 220,436 220,449 C220,461 184,459 182,450"/>
+        </g>
+
+        <!-- ---------- bladder ---------- -->
+        <g class="organ sys-urinary" data-organ="bladder" tabindex="0" role="button" aria-label="Bladder and urinary tract">
+          <path data-fill d="M186,462 C196,457 204,457 214,462 C223,467 225,481 216,489 C207,497 192,497 184,489 C175,481 177,467 186,462 Z"/>
+        </g>
+
+        <!-- ---------- reproductive ---------- -->
+        <g class="organ sys-endocrine" data-organ="reproductive" tabindex="0" role="button" aria-label="Reproductive system and hormones">
+          <path data-fill d="M200,496 C206,496 210,501 210,507 C210,514 205,518 200,518 C195,518 190,514 190,507 C190,501 194,496 200,496 Z"/>
+          <path data-line d="M190,502 C181,496 173,494 167,496" stroke-width="3"/>
+          <path data-line d="M210,502 C219,496 227,494 233,496" stroke-width="3"/>
+          <circle data-fill cx="164" cy="496" r="5"/>
+          <circle data-fill cx="236" cy="496" r="5"/>
+          <ellipse class="hit" cx="200" cy="507" rx="18" ry="15"/>
+          <circle class="hit" cx="164" cy="496" r="11"/>
+          <circle class="hit" cx="236" cy="496" r="11"/>
+        </g>
+
+        <!-- ---------- blood & immunity ---------- -->
+        <g class="organ sys-immune" data-organ="blood" tabindex="0" role="button" aria-label="Blood and immunity">
+          <path data-fill d="M200,152 C205,160 210,166 210,172 C210,178 205,182 200,182 C195,182 190,178 190,172 C190,166 195,160 200,152 Z"/>
+          <ellipse class="hit" cx="200" cy="168" rx="13" ry="17"/>
+        </g>
+
+        <!-- scanning band -->
+        <ellipse class="scan" cx="200" cy="-70" rx="150" ry="70" fill="url(#scanGrad)"/>
+      </svg>
+    </div>
+
+    <div class="stage-foot">
+      <span>Hover to preview · click to open · <kbd>Tab</kbd> + <kbd>Enter</kbd> works too</span>
+      <span id="hitCount"></span>
+    </div>
+
+    <div class="rail">
+      <div class="rail-title">All organs &amp; systems</div>
+      <div class="chips" id="organChips"></div>
+      <div class="no-hits" id="noHits" hidden>Nothing matched that. Try “sleep”, “skin”, “ashwagandha”, or clear the search.</div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL ============ -->
+  <aside class="panel" id="panel" aria-live="polite">
+    <div class="intro" id="intro">
+      <h2>An organ-by-organ herbal map</h2>
+      <p>Ayurveda rarely treats “a disease” — it feeds an organ and rekindles its <em>agni</em>, its digestive fire. This atlas maps that idea onto anatomy: 18 organs and systems, each with the herbs, foods, teas and classical formulas traditionally used for it.</p>
+      <ul class="steps">
+        <li><b>1</b><span>Hover any organ in the figure to see its headline remedy.</span></li>
+        <li><b>2</b><span>Click it — or pick from the chips below the body — to open the full list with doses and timing.</span></li>
+        <li><b>3</b><span>Filter by body system, or search for a herb to find every organ it serves.</span></li>
+      </ul>
+      <div class="legend" id="legend"></div>
+    </div>
+    <article class="detail" id="detail" hidden></article>
+  </aside>
+</div>
+
+<footer>
+  <b>About this atlas.</b> Everything here is traditional Ayurvedic and herbal usage, gathered for learning and curiosity — the sample products, doses and timings are illustrative, not a prescription. Herbs interact with medicines and are not all safe in pregnancy, kidney or liver disease. Talk to a qualified Ayurvedic practitioner or your doctor before starting anything, and stop if something doesn’t agree with you.
+</footer>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   Body systems
+------------------------------------------------------------------ */
+const SYSTEMS = {
+  digestive:   "Digestive",
+  respiratory: "Respiratory",
+  circulatory: "Circulatory",
+  nervous:     "Nervous",
+  sensory:     "Sensory",
+  endocrine:   "Endocrine",
+  urinary:     "Urinary",
+  immune:      "Immune & lymph",
+  structural:  "Bones & muscle",
+  skin:        "Skin & hair"
+};
+
+/* ------------------------------------------------------------------
+   The atlas — 18 organs, each with sample herbal / Ayurvedic products
+------------------------------------------------------------------ */
+const ORGANS = {
+  brain: {
+    name: "Brain & Mind", system: "nervous",
+    sanskrit: "मस्तिष्क · Mastishka — the seat of Prana Vata and Sadhaka Pitta",
+    view: "Ayurveda calls memory-and-clarity herbs medhya rasayana. They are given not as stimulants but as nourishers — taken nightly with milk or ghee, which carry them into the deeper tissues.",
+    tags: ["Calms Vata", "Memory & focus", "Sleep"],
+    items: [
+      {n:"Brahmi", bot:"Bacopa monnieri", form:"Powder", dose:"½ tsp in warm milk at bedtime, or 300 mg extract each morning", why:"The classic medhya rasayana. Traditionally used for memory, retention and a mind that will not settle."},
+      {n:"Ashwagandha", bot:"Withania somnifera", form:"Capsule", dose:"300–500 mg with warm milk, at night", why:"An adaptogen for stress load — the herb reached for when work has burnt the nerves thin and sleep has gone shallow."},
+      {n:"Shankhpushpi", bot:"Convolvulus prostratus", form:"Syrup", dose:"10 ml with water, twice a day", why:"Cooling and quietening. Given to students in exam season for mental restlessness and irritability."},
+      {n:"Gotu kola / Mandukaparni", bot:"Centella asiatica", form:"Tea", dose:"One cup of leaf tea in the morning", why:"Traditionally used to support circulation to the head, for clarity without the jitter of caffeine."},
+      {n:"Soaked almonds & walnuts", bot:"with a pinch of nutmeg", form:"Food", dose:"5 almonds soaked overnight, peeled, first thing", why:"The everyday household version — fats and minerals the brain runs on. Nutmeg is added at night for sleep."}
+    ],
+    ritual: "Nasya — two drops of warm Anu taila in each nostril after your morning wash. Ayurveda calls the nose the doorway to the brain.",
+    caution: "Ashwagandha can nudge thyroid hormones up and is avoided in hyperthyroidism and pregnancy. Brahmi may add to the effect of sedatives."
+  },
+
+  eyes: {
+    name: "Eyes & Vision", system: "sensory",
+    sanskrit: "नेत्र · Netra — governed by Alochaka Pitta",
+    view: "Eyes are a pitta organ: they run hot, and everything traditional for them is cooling. Screens, late nights and chilli are the classic aggravators.",
+    tags: ["Cools Pitta", "Screen fatigue", "Dryness"],
+    items: [
+      {n:"Triphala", bot:"Amalaki · Bibhitaki · Haritaki", form:"Wash / powder", dose:"Steep ½ tsp overnight, strain well through cloth, splash the eyes; or ½ tsp internally at night", why:"The netra rasayana — the single most-quoted eye remedy in Ayurveda, used both in and around the eye."},
+      {n:"Amla", bot:"Emblica officinalis", form:"Juice", dose:"20 ml on an empty stomach, or one fresh fruit", why:"Very high in vitamin C and intensely cooling — the fruit given for burning, tired eyes."},
+      {n:"Saffron", bot:"Crocus sativus · Kesar", form:"Milk infusion", dose:"3–4 strands steeped in warm milk at night", why:"Traditionally used to nourish the retina and the complexion at the same time."},
+      {n:"Fennel & rock sugar", bot:"Saunf–Mishri", form:"Food", dose:"1 tsp chewed after meals", why:"The everyday post-meal mix, taken specifically to cool the eyes and freshen the breath."}
+    ],
+    ritual: "Every hour of screen work: blink hard ten times, then cup warm palms over closed eyes for thirty seconds. Wash the eyes with plain cool water morning and night.",
+    caution: "Never put unfiltered or unsterile liquid in the eye. Any pain, flashes or sudden change in vision is an ophthalmologist's job, not a herb's."
+  },
+
+  thyroid: {
+    name: "Thyroid & Metabolism", system: "endocrine",
+    sanskrit: "गलगण्ड स्थान · the seat of Kapha in the throat",
+    view: "A sluggish thyroid is read as kapha blocking the channels of the neck; the classic answer is a scraping, kapha-clearing formula plus an adaptogen underneath it.",
+    tags: ["Clears Kapha", "Energy", "Weight"],
+    items: [
+      {n:"Kanchanar Guggulu", bot:"Bauhinia variegata + Commiphora", form:"Tablet", dose:"1–2 tablets twice daily after food with warm water", why:"The classical formula for lumps, nodules and swellings in the neck — the first thing an Ayurvedic doctor reaches for here."},
+      {n:"Ashwagandha", bot:"Withania somnifera", form:"Powder", dose:"½ tsp in warm milk at night", why:"The best-studied herb for a slow thyroid; trials in subclinical hypothyroidism show movement in T3 and T4."},
+      {n:"Guduchi / Giloy", bot:"Tinospora cordifolia", form:"Decoction", dose:"20 ml kadha in the morning", why:"Immune-modulating — used where the thyroid problem has an autoimmune tail to it."},
+      {n:"CCF tea", bot:"Coriander · Cumin · Fennel", form:"Tea", dose:"½ tsp of each boiled in a litre, sipped through the day", why:"A gentle daily metabolic and digestive support that suits every constitution."}
+    ],
+    ritual: "Ujjayi breathing, five minutes a morning — the throat-constricted breath that traditionally works this exact region.",
+    caution: "<b>Important:</b> if you take levothyroxine, keep herbs at least four hours apart from the tablet and never change your dose on your own. Retest labs before and after."
+  },
+
+  lungs: {
+    name: "Lungs & Breath", system: "respiratory",
+    sanskrit: "फुप्फुस · Phuphphusa — home of Prana Vata and Kapha",
+    view: "Breath problems are read as kapha clogging the channels, driven by disturbed vata. Warming, drying, honey-carried herbs are the traditional answer — never cold drinks.",
+    tags: ["Clears Kapha", "Cough", "Allergy season"],
+    items: [
+      {n:"Vasaka", bot:"Adhatoda vasica", form:"Syrup", dose:"10 ml twice daily", why:"The classical bronchial herb — loosens thick phlegm and eases a wheezy chest."},
+      {n:"Tulsi", bot:"Ocimum sanctum", form:"Tea", dose:"5 fresh leaves boiled in water, twice a day", why:"Holy basil — the household plant kept at the door precisely for coughs, colds and allergic sniffles."},
+      {n:"Mulethi / Licorice", bot:"Glycyrrhiza glabra", form:"Tea", dose:"¼ tsp powder with honey, or a stick chewed", why:"Soothes a raw throat and dry, barking cough; also softens the harshness of stronger herbs."},
+      {n:"Sitopaladi churna", bot:"classical formula", form:"Powder", dose:"½ tsp with honey, twice daily after food", why:"The post-cold formula — for the cough that lingers a fortnight after everything else has cleared."},
+      {n:"Pippali", bot:"Piper longum", form:"Powder", dose:"A pinch with honey in the morning", why:"A rasayana for the lungs, used in long-standing breathlessness in small, building doses."}
+    ],
+    ritual: "Steam with ajwain seeds in the water, then five minutes of anulom-vilom. Skip curd, cold water and fried food while there is a cough.",
+    caution: "Licorice raises blood pressure and lowers potassium with long use — a fortnight at a time, not months. Real breathlessness needs a doctor first."
+  },
+
+  heart: {
+    name: "Heart & Circulation", system: "circulatory",
+    sanskrit: "हृदय · Hridaya — seat of Sadhaka Pitta and of ojas",
+    view: "Ayurveda treats the heart as an emotional organ as much as a pump. Hridya herbs are prescribed alongside quietening the mind — grief and anger are considered heart pathology.",
+    tags: ["Balances Pitta", "Blood pressure", "Cholesterol"],
+    items: [
+      {n:"Arjuna", bot:"Terminalia arjuna", form:"Bark decoction", dose:"500 mg twice daily, or bark simmered in milk (ksheerpaka) each morning", why:"The heart herb of Ayurveda — used for centuries as a cardiac tonic, and the most-researched of them all."},
+      {n:"Hibiscus", bot:"Hibiscus rosa-sinensis · Japa", form:"Tea", dose:"One cup daily, hot or cold", why:"A tart red tea traditionally taken for a hot head and high pressure."},
+      {n:"Garlic", bot:"Allium sativum · Lashuna", form:"Food", dose:"1 clove crushed, left 10 minutes, swallowed in the morning", why:"The kitchen remedy for thick blood and stiff vessels; warming, so used carefully in high pitta."},
+      {n:"Guggulu", bot:"Commiphora mukul", form:"Tablet", dose:"1 tablet twice daily after food", why:"The classical resin for healthy cholesterol and for scraping fat out of the channels."}
+    ],
+    ritual: "A brisk twenty-minute walk, then ten slow breaths with the exhale twice as long as the inhale. Ayurveda would add: forgive somebody.",
+    caution: "<b>Never</b> replace cardiac medication with herbs. Guggulu interacts with blood thinners and thyroid drugs; garlic thins blood before surgery."
+  },
+
+  liver: {
+    name: "Liver & Gallbladder", system: "digestive",
+    sanskrit: "यकृत् · Yakrit — the furnace of Ranjaka Pitta",
+    view: "The liver is where pitta lives, so its herbs are the bitters — tikta rasa. Bitter taste is said to scrape heat and stagnation out of the liver and get bile moving again.",
+    tags: ["Cools Pitta", "Fatty liver", "Detox"],
+    items: [
+      {n:"Kutki", bot:"Picrorhiza kurroa", form:"Powder", dose:"¼ tsp with warm water, 30 min before food", why:"Fiercely bitter and the strongest liver herb in the pharmacy — used for sluggish bile and raised enzymes."},
+      {n:"Bhumi amla", bot:"Phyllanthus niruri", form:"Decoction", dose:"20 ml twice daily", why:"The 'stonebreaker' — a liver-protective herb used through hepatitis recovery in Indian households."},
+      {n:"Kalmegh", bot:"Andrographis paniculata", form:"Tablet", dose:"1 tablet twice daily after meals", why:"Known as the king of bitters; a standby for a congested, heavy liver and poor appetite."},
+      {n:"Turmeric in warm water", bot:"Curcuma longa · Haridra", form:"Drink", dose:"¼ tsp with a pinch of black pepper in warm water, on rising", why:"The everyday anti-inflammatory that also thins bile — pepper is what makes it absorbable."},
+      {n:"Amla juice", bot:"Emblica officinalis", form:"Juice", dose:"20 ml on an empty stomach", why:"Cooling and antioxidant; the gentlest of the liver rasayanas, safe for daily long-term use."}
+    ],
+    ritual: "Warm water with lemon on waking, the day's largest meal at midday, and nothing heavy after 8 pm. The liver repairs on an empty night.",
+    caution: "Kutki and kalmegh are strong; short courses only, and not in pregnancy. Any jaundice, dark urine or persistent right-sided pain — get tested first."
+  },
+
+  stomach: {
+    name: "Stomach & Agni", system: "digestive",
+    sanskrit: "आमाशय · Amashaya — the seat of Jathara Agni",
+    view: "Digestive fire is the centre of the whole system: Ayurveda says every disease begins with weak agni and the ama (undigested residue) it leaves behind. Herbs here either kindle the fire or cool it when it burns too hot.",
+    tags: ["Acidity", "Bloating", "Appetite"],
+    items: [
+      {n:"Ginger & rock salt", bot:"Zingiber officinale · Shunthi", form:"Food", dose:"A slice with rock salt and lime, ten minutes before lunch", why:"The classical appetiser — kindles agni so the meal actually digests."},
+      {n:"Avipattikar churna", bot:"classical formula", form:"Powder", dose:"½ tsp with cool water after meals", why:"The go-to formula for hyperacidity, reflux and sour burps."},
+      {n:"Licorice & amla", bot:"Mulethi + Emblica", form:"Powder", dose:"¼ tsp each in cool water on an empty stomach", why:"Coats and cools a burning stomach lining — the traditional pair for gastritis."},
+      {n:"Ajwain & fennel", bot:"Trachyspermum ammi + Foeniculum", form:"Food", dose:"½ tsp chewed with warm water after a heavy meal", why:"For gas, fullness and the after-meal heaviness that follows eating too fast."}
+    ],
+    ritual: "Eat at fixed hours, make lunch the biggest meal — agni peaks with the midday sun — and sip only warm water with food, never cold.",
+    caution: "Long-term reflux, black stools or unexplained weight loss need endoscopy, not churna. Licorice is not for uncontrolled hypertension."
+  },
+
+  pancreas: {
+    name: "Pancreas & Blood Sugar", system: "endocrine",
+    sanskrit: "अग्न्याशय — linked to Madhumeha (diabetes)",
+    view: "Madhumeha, 'honey urine', is described in texts two thousand years old as a kapha disorder of a sweet, sedentary life. The herbs are the bitters and astringents — the tastes that reduce kapha.",
+    tags: ["Reduces Kapha", "Sugar balance", "Cravings"],
+    items: [
+      {n:"Gudmar", bot:"Gymnema sylvestre", form:"Tablet", dose:"1 tablet or ½ tsp before meals", why:"Its Sanskrit name means 'sugar destroyer' — chew a leaf and sweetness stops registering on the tongue."},
+      {n:"Jamun seed", bot:"Syzygium cumini", form:"Powder", dose:"½ tsp with water on an empty stomach", why:"The seed of the black plum, dried and powdered — a folk standby across India for sugar control."},
+      {n:"Methi", bot:"Trigonella foenum-graecum", form:"Soaked seed", dose:"1 tsp soaked overnight; drink the water and chew the seeds at dawn", why:"Fenugreek slows the rise of sugar after a meal; the cheapest remedy in this list."},
+      {n:"Karela juice", bot:"Momordica charantia", form:"Juice", dose:"30 ml in the morning, three or four days a week", why:"Bitter gourd — traditionally taken as a short course rather than endlessly."},
+      {n:"Turmeric with pepper", bot:"Curcuma longa", form:"Powder", dose:"¼ tsp daily with food", why:"Supports insulin sensitivity and the low-grade inflammation that travels with it."}
+    ],
+    ritual: "A ten-minute walk after every meal — the single most effective non-drug intervention there is for post-meal sugar.",
+    caution: "<b>Important:</b> these herbs lower blood sugar. On insulin or sulfonylureas they can push you into a hypo — monitor closely and involve your doctor before you start."
+  },
+
+  spleen: {
+    name: "Spleen & Lymph", system: "immune",
+    sanskrit: "प्लीहा · Pleeha — filter of Rasa and Rakta",
+    view: "The spleen belongs to the rasa-rakta channels — the lymph and blood. When they stagnate, Ayurveda reaches for the blood-purifiers and the anti-swelling herbs.",
+    tags: ["Lymph flow", "Blood purity", "Swelling"],
+    items: [
+      {n:"Punarnava", bot:"Boerhavia diffusa", form:"Decoction", dose:"20 ml twice daily before food", why:"The name means 'renewer'. Used wherever the body holds fluid or an organ sits congested."},
+      {n:"Manjistha", bot:"Rubia cordifolia", form:"Powder", dose:"½ tsp with warm water at night", why:"The premier rakta-shodhana (blood-cleansing) herb, and the one most associated with moving lymph."},
+      {n:"Guduchi / Giloy", bot:"Tinospora cordifolia", form:"Tablet", dose:"1 tablet or 20 ml kadha daily", why:"Called Amrita, the nectar of immortality — a general immune and spleen tonic after fevers."},
+      {n:"Pippali with honey", bot:"Piper longum", form:"Powder", dose:"A small pinch with honey in the morning", why:"The classical texts name pippali specifically for pleeha vriddhi, an enlarged spleen."}
+    ],
+    ritual: "Dry-brush the skin toward the heart before a warm shower, and move — lymph has no pump of its own except your muscles.",
+    caution: "An enlarged spleen is always a symptom of something else — infection, blood disorder, liver disease. Get the cause found before treating it with herbs."
+  },
+
+  kidneys: {
+    name: "Kidneys", system: "urinary",
+    sanskrit: "वृक्क · Vrikka — governor of the Mutravaha Srotas",
+    view: "Kidney herbs in Ayurveda are diuretic and cooling, meant to keep the urinary channels flowing and free of stones and grit.",
+    tags: ["Fluid balance", "Stones", "Cools Pitta"],
+    items: [
+      {n:"Punarnava", bot:"Boerhavia diffusa", form:"Decoction", dose:"20 ml twice daily", why:"The classical kidney herb — used for water retention, puffy ankles and morning facial swelling."},
+      {n:"Gokshura", bot:"Tribulus terrestris", form:"Powder", dose:"½ tsp with warm water twice daily", why:"Soothing and diuretic; flushes the passages while calming burning."},
+      {n:"Varuna", bot:"Crataeva nurvala", form:"Tablet", dose:"1 tablet twice daily after food", why:"The traditional stone herb, given to discourage crystals from forming again."},
+      {n:"Coriander seed water", bot:"Coriandrum sativum", form:"Drink", dose:"1 tsp seeds soaked overnight in a glass; strain and drink at dawn", why:"The gentlest daily kidney cooler, safe as a habit rather than a course."}
+    ],
+    ritual: "Two to three litres of plain water spread across the day, and never hold urine — Ayurveda counts suppressing natural urges as a direct cause of disease.",
+    caution: "<b>If you have kidney disease, clear every herb with a nephrologist first.</b> Diuretic and high-potassium herbs are genuinely risky in reduced kidney function."
+  },
+
+  "small-intestine": {
+    name: "Small Intestine & Absorption", system: "digestive",
+    sanskrit: "क्षुद्रान्त्र · Grahani — the seat of digestive fire itself",
+    view: "Grahani is where food actually becomes you. If it is weak, you can eat well and still be depleted — so these herbs restore absorption rather than push food through.",
+    tags: ["Bloating", "Absorption", "Burns ama"],
+    items: [
+      {n:"Trikatu", bot:"Ginger · Black pepper · Pippali", form:"Powder", dose:"A pinch with honey before meals", why:"The three pungents — the classical formula for burning off ama, the sticky residue of poor digestion."},
+      {n:"Hing", bot:"Ferula asafoetida", form:"Food", dose:"A pinch bloomed in ghee at the start of cooking", why:"Why every Indian dal starts this way: it stops the gas before it happens."},
+      {n:"Bilva / Bael", bot:"Aegle marmelos", form:"Pulp or juice", dose:"1 tsp of pulp, or a glass of sherbet", why:"Binding and soothing — the traditional remedy for loose motions and an irritable gut."},
+      {n:"Takra", bot:"spiced buttermilk", form:"Drink", dose:"A glass after lunch, with roasted cumin and rock salt", why:"The single most-recommended food in Ayurveda for grahani — cooling, probiotic, and light."}
+    ],
+    ritual: "Leave four hours between meals with nothing but water in between. Grazing keeps agni permanently half-lit.",
+    caution: "Trikatu is heating — reduce it if you get acidity or ulcers. Persistent diarrhoea or blood in stool is investigated, not managed at home."
+  },
+
+  colon: {
+    name: "Colon & Elimination", system: "digestive",
+    sanskrit: "पक्वाशय · Pakvashaya — the home of Vata",
+    view: "The colon is vata's headquarters, which is why dryness, gas and irregularity start here — and why the remedies are lubricating and warm rather than harsh.",
+    tags: ["Balances Vata", "Constipation", "Daily cleanse"],
+    items: [
+      {n:"Triphala", bot:"three-fruit formula", form:"Powder", dose:"1 tsp in a cup of warm water at bedtime", why:"The most-used formula in Ayurveda — tones the bowel rather than lashing it, so it doesn't create dependence the way stimulant laxatives do."},
+      {n:"Isabgol", bot:"Plantago ovata · psyllium husk", form:"Husk", dose:"1 tsp in warm water or milk at night, followed by a full glass of water", why:"Adds bulk and softness; the safest thing on this list for daily long-term use."},
+      {n:"Ghee in warm milk", bot:"Go-ghrita", form:"Food", dose:"1 tsp ghee in a cup of hot milk at bedtime", why:"The classical answer to vata dryness — it lubricates the whole channel overnight."},
+      {n:"Castor oil", bot:"Ricinus communis · Erand", form:"Oil", dose:"1 tsp with warm milk, occasionally — not routinely", why:"The traditional vata-clearing purge, used deliberately and rarely."}
+    ],
+    ritual: "A glass of warm water on waking and a fixed toilet time each morning. Ayurveda considers a clean, unforced motion at dawn the mark of good health.",
+    caution: "Don't lean on stimulant laxatives daily; the bowel stops working on its own. Castor oil is avoided in pregnancy and in any suspected obstruction."
+  },
+
+  bladder: {
+    name: "Bladder & Urinary Tract", system: "urinary",
+    sanskrit: "बस्ति · Basti — the reservoir of Mutra",
+    view: "Burning urination is read as sharp pitta in the urinary channel, so the whole toolkit here is cooling, sweet and demulcent — the opposite of spicy food and coffee.",
+    tags: ["Cools Pitta", "Burning", "UTI-prone"],
+    items: [
+      {n:"Chandan sharbat", bot:"Santalum album · sandalwood", form:"Drink", dose:"A glass of sandalwood sherbet on hot days", why:"The classical cooler for burning urination — sandalwood is specific to this exact complaint."},
+      {n:"Gokshura", bot:"Tribulus terrestris", form:"Powder", dose:"½ tsp twice daily in warm water", why:"Soothes the lining of the urinary passage while gently increasing flow."},
+      {n:"Coriander & rock sugar", bot:"Dhanyaka + Mishri", form:"Drink", dose:"1 tsp coriander seed and rock sugar soaked overnight, strained at dawn", why:"The household first response the moment urination starts to sting."},
+      {n:"Barley water", bot:"Hordeum vulgare · Yava", form:"Drink", dose:"A glass of the strained boiling water, once or twice a day", why:"Named in the texts as the diuretic grain — it dilutes and flushes the tract."}
+    ],
+    ritual: "Water at the first hint of burning, and empty the bladder after intimacy. Both prevent far more than any herb treats.",
+    caution: "Fever, back pain or blood in urine means the infection has climbed to the kidney — that needs antibiotics, urgently, not sherbet."
+  },
+
+  reproductive: {
+    name: "Reproductive & Hormones", system: "endocrine",
+    sanskrit: "शुक्र धातु · Shukra — the last and finest tissue",
+    view: "Shukra is the seventh and deepest tissue, formed last from everything else — so Ayurveda treats fertility and vitality by feeding the whole body first, then adding the specific tonics.",
+    tags: ["Cycle health", "Vitality", "Rasayana"],
+    items: [
+      {n:"Shatavari", bot:"Asparagus racemosus", form:"Powder", dose:"1 tsp in warm milk at night", why:"'She who has a hundred husbands' — the great female tonic, used across the cycle, after childbirth and through menopause."},
+      {n:"Ashwagandha", bot:"Withania somnifera", form:"Capsule", dose:"300–500 mg twice daily", why:"The male counterpart and the stress-hormone regulator; traditionally for strength, sperm quality and stamina."},
+      {n:"Ashoka", bot:"Saraca asoca", form:"Decoction / syrup", dose:"15 ml twice daily in the second half of the cycle", why:"The uterine herb — used for heavy, painful or irregular periods."},
+      {n:"Gokshura", bot:"Tribulus terrestris", form:"Tablet", dose:"1 tablet twice daily", why:"Traditionally used for male vitality and comfortable prostate function."}
+    ],
+    ritual: "Sleep before 11 pm, keep body fat and stress in a sane range, and eat enough — Shukra is the tissue that fails first when the body is running a deficit.",
+    caution: "<b>In pregnancy, take nothing without supervision.</b> Shatavari and ashoka are hormonally active; anyone with a hormone-sensitive cancer should avoid them altogether."
+  },
+
+  bones: {
+    name: "Bones & Joints", system: "structural",
+    sanskrit: "अस्थि धातु · Asthi — where Vata resides in the tissues",
+    view: "Bone and vata share a home, so joints dry, crack and ache as vata rises with age. The treatment is always two-sided: oil on the outside, mineral-rich rasayana inside.",
+    tags: ["Balances Vata", "Joint pain", "Bone density"],
+    items: [
+      {n:"Shallaki", bot:"Boswellia serrata", form:"Tablet", dose:"1 tablet twice daily after food", why:"Indian frankincense — the best-evidenced Ayurvedic herb for stiff, painful joints."},
+      {n:"Hadjod", bot:"Cissus quadrangularis", form:"Capsule", dose:"500 mg twice daily", why:"Its name means 'bone joiner'; traditionally given through fracture recovery."},
+      {n:"Yogaraj Guggulu", bot:"classical formula", form:"Tablet", dose:"1 tablet twice daily with warm water", why:"The classical vata-joint formula for aches that move around and worsen in cold weather."},
+      {n:"Til laddoo", bot:"sesame + jaggery", form:"Food", dose:"One small ball a day through winter", why:"Sesame is the most calcium-dense food in the traditional kitchen — this is how it was eaten."}
+    ],
+    ritual: "Abhyanga — warm sesame oil massaged into the joints before a hot bath, daily if you can. It is the single most-prescribed practice for vata in the whole system.",
+    caution: "Guggulu formulas interact with blood thinners and thyroid medication. Sudden joint swelling with fever is investigated, not oiled."
+  },
+
+  muscles: {
+    name: "Muscles & Stamina", system: "structural",
+    sanskrit: "मांस धातु · Mamsa — the flesh tissue",
+    view: "Mamsa is built from well-digested food plus rest. Ayurveda's strength herbs are called balya — they are given with milk and ghee, because the tonic without the fuel does nothing.",
+    tags: ["Strength", "Recovery", "Fatigue"],
+    items: [
+      {n:"Ashwagandha", bot:"Withania somnifera", form:"Powder", dose:"1 tsp in warm milk after training or at night", why:"Trials show real gains in strength and recovery alongside resistance training — the best-studied herb here."},
+      {n:"Bala", bot:"Sida cordifolia", form:"Milk decoction", dose:"½ tsp simmered in milk, once daily", why:"The name simply means 'strength'; used in convalescence and long-standing weakness."},
+      {n:"Kaunch beej", bot:"Mucuna pruriens", form:"Powder", dose:"½ tsp in milk at night", why:"Protein-rich velvet bean, traditionally for stamina and drive."},
+      {n:"Chyawanprash", bot:"classical rasayana jam", form:"Paste", dose:"1 tsp with warm milk in the morning", why:"The everyday whole-body tonic — the thing Indian households give anyone who looks run down."}
+    ],
+    ritual: "Mahanarayan taila rubbed into sore muscles before a hot shower. Train, then actually eat and sleep — mamsa is built at night.",
+    caution: "Kaunch beej contains L-dopa and must not be combined with Parkinson's medication or MAO inhibitors without medical advice."
+  },
+
+  skin: {
+    name: "Skin & Hair", system: "skin",
+    sanskrit: "त्वचा · Twacha — the mirror of Rakta and Bhrajaka Pitta",
+    view: "Ayurveda reads skin as an outward report on the blood. Acne, rashes and boils are treated from the inside with blood-cleansing bitters, long before anything is applied on top.",
+    tags: ["Acne", "Blood purity", "Glow"],
+    items: [
+      {n:"Neem", bot:"Azadirachta indica", form:"Tablet", dose:"1 tablet daily, or 4 tender leaves chewed in the morning", why:"The bitter blood-purifier for acne, boils and itching. Short courses — it is cooling and drying."},
+      {n:"Manjistha", bot:"Rubia cordifolia", form:"Powder", dose:"½ tsp with warm water at night", why:"The premier skin herb — where neem clears heat, manjistha clears the pigment and dullness left behind."},
+      {n:"Golden milk", bot:"Turmeric + milk", form:"Drink", dose:"¼ tsp turmeric simmered in a cup of milk at night", why:"The classical complexion drink; anti-inflammatory from the inside out."},
+      {n:"Aloe vera juice", bot:"Aloe barbadensis · Kumari", form:"Juice", dose:"20 ml on an empty stomach", why:"Cools pitta in the blood — the herb for skin that flushes, burns or breaks out in the heat."},
+      {n:"Bhringraj oil", bot:"Eclipta alba", form:"Oil", dose:"Massaged into the scalp twice a week, left an hour", why:"The king of hair herbs — used for thinning, greying and an irritated scalp."}
+    ],
+    ritual: "A weekly ubtan of gram flour, turmeric and curd instead of soap; water through the day; and sleep, which is when skin is actually rebuilt.",
+    caution: "Neem is avoided in pregnancy and while trying to conceive. Patch-test anything you put on skin, and see a dermatologist for spreading or non-healing lesions."
+  },
+
+  blood: {
+    name: "Blood & Immunity", system: "immune",
+    sanskrit: "रक्त धातु + ओजस् · Rakta and Ojas — the essence of immunity",
+    view: "Ojas is the final refined product of good digestion — Ayurveda's word for resilience. You don't take a herb to get it; you build it with rasayanas, food and sleep.",
+    tags: ["Immunity", "Recovery", "Rasayana"],
+    items: [
+      {n:"Guduchi / Giloy", bot:"Tinospora cordifolia", form:"Decoction", dose:"20 ml kadha, or 1 tablet daily", why:"Called Amrita — the classical immune modulator, used both during fevers and after them."},
+      {n:"Chyawanprash", bot:"amla-based rasayana", form:"Paste", dose:"1 tsp with warm milk each morning, especially in winter", why:"The most famous rasayana of all, built around amla — a spoonful a day through the cold months."},
+      {n:"Tulsi–ginger–turmeric kadha", bot:"household decoction", form:"Tea", dose:"A small cup in the morning through cold season", why:"The kitchen decoction every Indian household boiled up at the first sign of a sniffle."},
+      {n:"Manjistha", bot:"Rubia cordifolia", form:"Powder", dose:"½ tsp at night", why:"Rakta-shodhana — traditionally taken to keep the blood clean when recovery has been slow."}
+    ],
+    ritual: "Sleep seven to eight hours before midnight. Ayurveda is blunt about it: ojas is made at night, and no herb replaces that.",
+    caution: "Guduchi is immune-stimulating — used cautiously in autoimmune disease and with immunosuppressant drugs. Rare reports of liver injury with long unsupervised use."
+  }
+};
+
+const ORDER = ["brain","eyes","thyroid","lungs","heart","liver","stomach","spleen","pancreas","kidneys","small-intestine","colon","bladder","reproductive","bones","muscles","skin","blood"];
+
+/* ------------------------------------------------------------------
+   Wiring
+------------------------------------------------------------------ */
+const svg       = document.getElementById('bodySvg');
+const stage     = document.getElementById('stage');
+const tip       = document.getElementById('tip');
+const panel     = document.getElementById('panel');
+const intro     = document.getElementById('intro');
+const detail    = document.getElementById('detail');
+const chipsBox  = document.getElementById('organChips');
+const sysBox    = document.getElementById('sysFilter');
+const legendBox = document.getElementById('legend');
+const searchBox = document.getElementById('search');
+const hitCount  = document.getElementById('hitCount');
+const noHits    = document.getElementById('noHits');
+
+const groups = new Map();               // id -> <g>
+svg.querySelectorAll('[data-organ]').forEach(g => groups.set(g.dataset.organ, g));
+
+let selected = null;
+let activeSystem = 'all';
+let query = '';
+
+/* ---------- build the system filter + legend ---------- */
+const usedSystems = [...new Set(ORDER.map(id => ORGANS[id].system))];
+
+sysBox.innerHTML = `<button class="fchip on" data-sys="all">All systems</button>` +
+  usedSystems.map(s => `<button class="fchip" data-sys="${s}">${SYSTEMS[s]}</button>`).join('');
+
+legendBox.innerHTML = `<div class="rail-title" style="margin-bottom:4px">Colour key</div>` +
+  usedSystems.map(s => `<div class="legend-row sys-${s}"><i></i>${SYSTEMS[s]}</div>`).join('');
+
+/* ---------- build the organ chips ---------- */
+chipsBox.innerHTML = ORDER.map(id => {
+  const o = ORGANS[id];
+  return `<button class="chip sys-${o.system}" data-organ-chip="${id}"><i></i>${o.name}</button>`;
+}).join('');
+
+/* ---------- searchable text per organ ---------- */
+const haystack = {};
+ORDER.forEach(id => {
+  const o = ORGANS[id];
+  haystack[id] = [
+    o.name, SYSTEMS[o.system], o.sanskrit, o.view, o.tags.join(' '), o.ritual,
+    o.items.map(i => `${i.n} ${i.bot} ${i.form} ${i.dose} ${i.why}`).join(' ')
+  ].join(' ').toLowerCase();
+});
+
+/* ---------- rendering the detail panel ---------- */
+function renderDetail(id){
+  const o = ORGANS[id];
+  const i = ORDER.indexOf(id);
+  const prev = ORDER[(i - 1 + ORDER.length) % ORDER.length];
+  const next = ORDER[(i + 1) % ORDER.length];
+
+  detail.className = `detail sys-${o.system}`;
+  detail.innerHTML = `
+    <div class="d-top">
+      <div>
+        <div class="d-sys"><i></i>${SYSTEMS[o.system]}</div>
+        <h2>${o.name}</h2>
+      </div>
+      <button class="close" data-close aria-label="Back to the overview">&times;</button>
+    </div>
+    <p class="d-sanskrit">${o.sanskrit}</p>
+    <p class="d-view">${o.view}</p>
+    <div class="d-tags">${o.tags.map(t => `<span>${t}</span>`).join('')}</div>
+
+    <h3 class="d-h3">What to eat, drink or take — ${o.items.length} options</h3>
+    <ul class="cards">
+      ${o.items.map(it => `
+        <li class="card">
+          <div class="card-top">
+            <h4>${it.n}<em>${it.bot}</em></h4>
+            <span class="form">${it.form}</span>
+          </div>
+          <p class="dose">${it.dose}</p>
+          <p class="why">${it.why}</p>
+        </li>`).join('')}
+    </ul>
+
+    <div class="ritual"><b>Daily ritual</b>${o.ritual}</div>
+    <p class="caution"><b>Take care.</b> ${o.caution}</p>
+
+    <div class="panel-nav">
+      <button class="pbtn" data-goto="${prev}">← ${ORGANS[prev].name}</button>
+      <button class="pbtn" data-goto="${next}">${ORGANS[next].name} →</button>
+    </div>`;
+  intro.hidden = true;
+  detail.hidden = false;
+}
+
+function select(id, {scroll = false} = {}){
+  if(!ORGANS[id]) return;
+  selected = id;
+  groups.forEach(g => g.classList.remove('is-active'));
+  groups.get(id)?.classList.add('is-active');
+  chipsBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.organChip === id));
+  renderDetail(id);
+  history.replaceState(null, '', '#' + id);
+  if(scroll && panel.getBoundingClientRect().top < 0){
+    panel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+function clearSelection(){
+  selected = null;
+  groups.forEach(g => g.classList.remove('is-active'));
+  chipsBox.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  detail.hidden = true;
+  intro.hidden = false;
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
+/* ---------- tooltip ---------- */
+function showTip(id, evt){
+  const o = ORGANS[id];
+  tip.innerHTML = `<b>${o.name}</b><span>${SYSTEMS[o.system]}</span><i>${o.items[0].n} · ${o.items.length} remedies</i>`;
+  tip.classList.add('on');
+  moveTip(evt);
+}
+function moveTip(evt){
+  const r = stage.getBoundingClientRect();
+  const x = Math.min(Math.max(evt.clientX - r.left, 90), r.width - 90);
+  const y = Math.max(evt.clientY - r.top, 60);
+  tip.style.left = x + 'px';
+  tip.style.top  = y + 'px';
+}
+function hideTip(){ tip.classList.remove('on'); }
+
+/* ---------- filtering (system chips + search) ---------- */
+function applyFilters(){
+  let hits = 0;
+  ORDER.forEach(id => {
+    const o = ORGANS[id];
+    const okSys = activeSystem === 'all' || o.system === activeSystem;
+    const okQ   = !query || haystack[id].includes(query);
+    const show  = okSys && okQ;
+    if(show) hits++;
+    groups.get(id)?.classList.toggle('is-dim', !show);
+    chipsBox.querySelector(`[data-organ-chip="${id}"]`)?.classList.toggle('hide', !show);
+  });
+  noHits.hidden = hits > 0;
+  const filtered = activeSystem !== 'all' || query;
+  hitCount.textContent = filtered
+    ? `${hits} of ${ORDER.length} shown`
+    : `${ORDER.length} organs & systems`;
+}
+
+/* ---------- events ---------- */
+groups.forEach((g, id) => {
+  g.addEventListener('click', e => { e.stopPropagation(); select(id, {scroll:true}); });
+  g.addEventListener('mouseenter', e => showTip(id, e));
+  g.addEventListener('mousemove', moveTip);
+  g.addEventListener('mouseleave', hideTip);
+  g.addEventListener('focus', () => {
+    const b = g.getBoundingClientRect(), r = stage.getBoundingClientRect();
+    showTip(id, {clientX: b.left + b.width/2, clientY: b.top});
+  });
+  g.addEventListener('blur', hideTip);
+  g.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(id); }
+  });
+});
+
+svg.addEventListener('click', () => clearSelection());
+
+chipsBox.addEventListener('click', e => {
+  const b = e.target.closest('[data-organ-chip]');
+  if(b) select(b.dataset.organChip, {scroll:true});
+});
+
+detail.addEventListener('click', e => {
+  if(e.target.closest('[data-close]')){ clearSelection(); return; }
+  const b = e.target.closest('[data-goto]');
+  if(b) select(b.dataset.goto);
+});
+
+sysBox.addEventListener('click', e => {
+  const b = e.target.closest('[data-sys]');
+  if(!b) return;
+  activeSystem = b.dataset.sys;
+  sysBox.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c === b));
+  applyFilters();
+});
+
+searchBox.addEventListener('input', () => {
+  query = searchBox.value.trim().toLowerCase();
+  applyFilters();
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(document.activeElement === searchBox && searchBox.value){
+      searchBox.value = ''; query = ''; applyFilters();
+    } else { clearSelection(); hideTip(); }
+  }
+  if(!selected || document.activeElement === searchBox) return;
+  if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+    const i = ORDER.indexOf(selected);
+    const d = e.key === 'ArrowRight' ? 1 : -1;
+    select(ORDER[(i + d + ORDER.length) % ORDER.length]);
+  }
+});
+
+/* deep links: react to the hash changing after load too */
+window.addEventListener('hashchange', () => {
+  const id = location.hash.replace('#','');
+  if(ORGANS[id]){ if(id !== selected) select(id, {scroll:true}); }
+  else if(selected) clearSelection();
+});
+
+/* keyboard-only focus ring */
+document.addEventListener('keydown', e => { if(e.key === 'Tab') document.body.classList.add('kb'); });
+document.addEventListener('pointerdown', () => document.body.classList.remove('kb'));
+
+/* ---------- boot ---------- */
+applyFilters();
+const fromHash = location.hash.replace('#','');
+if(ORGANS[fromHash]) select(fromHash);
+</script>
+</body>
+</html>
